@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SplitGlass Ultra - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#273647",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary": "#c0c1ff",
+                        "on-background": "#d4e4fa",
+                        "primary-fixed": "#e1e0ff",
+                        "on-primary": "#1000a9",
+                        "primary-container": "#8083ff",
+                        "background": "#051424",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "surface": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-tertiary": "#263143",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#bec6e0",
+                        "tertiary-fixed-dim": "#bcc7de",
+                        "on-secondary-container": "#adb4ce",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#051424",
+                        "surface-tint": "#c0c1ff",
+                        "tertiary-fixed": "#d8e3fb",
+                        "tertiary": "#bcc7de",
+                        "on-error": "#690005",
+                        "outline-variant": "#464554",
+                        "outline": "#908fa0",
+                        "surface-container": "#122131",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#3f465c",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-primary-container": "#0d0096",
+                        "surface-container-highest": "#273647",
+                        "on-tertiary-container": "#1f2a3c",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary-container": "#8691a7",
+                        "on-secondary": "#283044",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#07006c",
+                        "inverse-primary": "#494bd6",
+                        "inverse-surface": "#d4e4fa",
+                        "surface-container-lowest": "#010f1f",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#233143",
+                        "on-surface": "#d4e4fa",
+                        "on-surface-variant": "#c7c4d7",
+                        "surface-container-low": "#0d1c2d",
+                        "on-tertiary-fixed": "#111c2d",
+                        "surface-container-high": "#1c2b3c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(39, 54, 71, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .glass-card-glow-red {
+            box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2), 0 0 20px rgba(255, 180, 171, 0.15);
+            border: 1px solid rgba(255, 180, 171, 0.2);
+        }
+        .glass-card-glow-red:hover {
+            box-shadow: inset 0px 1px 0px rgba(255,255,255,0.3), 0 0 40px rgba(255, 180, 171, 0.3);
+            border: 1px solid rgba(255, 180, 171, 0.4);
+        }
+        .glass-card-glow-green {
+            box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2), 0 0 20px rgba(167, 243, 208, 0.15);
+            border: 1px solid rgba(167, 243, 208, 0.2);
+        }
+        .glass-card-glow-green:hover {
+            box-shadow: inset 0px 1px 0px rgba(255,255,255,0.3), 0 0 40px rgba(167, 243, 208, 0.3);
+            border: 1px solid rgba(167, 243, 208, 0.4);
+        }
+        .glass-card-glow-indigo {
+            box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2), 0 0 20px rgba(192, 193, 255, 0.15);
+            border: 1px solid rgba(192, 193, 255, 0.2);
+        }
+        .glass-card-glow-indigo:hover {
+            box-shadow: inset 0px 1px 0px rgba(255,255,255,0.3), 0 0 40px rgba(192, 193, 255, 0.3);
+            border: 1px solid rgba(192, 193, 255, 0.4);
+        }
+        
+        .nav-item-active {
+            background: linear-gradient(90deg, rgba(192,193,255,0.1) 0%, rgba(192,193,255,0) 100%);
+            border-left: 2px solid theme('colors.primary');
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen overflow-hidden selection:bg-primary/30 selection:text-primary">
+<!-- WebGL Background -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+
+<!-- Overlay gradient to ensure text readability -->
+<div class="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-surface-variant/40 mix-blend-multiply"></div>
+</div>
+<div class="relative z-10 flex h-screen w-full">
+<!-- Side NavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface/40 backdrop-blur-xl border-r border-white/20 shadow-[0px_0px_20px_rgba(99,102,241,0.15)] py-lg z-50">
+<div class="px-lg mb-xl flex items-center gap-sm">
+<img alt="SplitGlass Ultra Logo" class="h-8 w-8 object-contain filter drop-shadow-[0_0_8px_rgba(192,193,255,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAosPCAS4SKAqDORgOkKcrH2sdc7rNH0In_Wha6DMN2yzXTSS1W7rbbVHHvXs9HOXSDYv1lcRlvIfcaH8V3S0GuKwIi6oPTRf0d1Aqu-zYX-A8jQ2lA2NJHQP5EQm_nrKu4G7QwzaETUmTcjwLgtYwEsoSBCym-op3SsRbeSt4YXFKyUyPdA-2g6VlL0YyRQVvLBLaxZig8zced6Y1nsTlrRw25duEucopFRtxJ2Qc55AgA8TXqbHJ3aJ6c1WR2DkGUkxLKViEnCBU"/>
+<div>
+<h1 class="font-display text-headline-md font-bold text-primary tracking-tight leading-tight">SplitGlass Ultra</h1>
+<p class="font-label-sm text-label-sm text-primary/70 uppercase tracking-widest">Premium Tier</p>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary border-r-2 border-primary bg-primary/10 font-bold hover:bg-white/10 hover:shadow-[0_0_15px_rgba(192,193,255,0.2)] hover:scale-105 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/10 hover:shadow-[0_0_15px_rgba(192,193,255,0.1)] hover:scale-105 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Groups</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/10 hover:shadow-[0_0_15px_rgba(192,193,255,0.1)] hover:scale-105 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md text-label-md">Friends</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/10 hover:shadow-[0_0_15px_rgba(192,193,255,0.1)] hover:scale-105 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Activity</span>
+</a>
+</nav>
+<div class="px-lg mt-auto">
+<button class="w-full py-sm px-md bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-[0_0_15px_rgba(192,193,255,0.4)] hover:shadow-[0_0_30px_rgba(192,193,255,0.6)] transition-all duration-300 ease-out flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Split
+                </button>
+</div>
+</aside>
+<!-- Top NavBar (Desktop) -->
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-surface/40 backdrop-blur-xl border-b border-white/10 justify-between items-center px-lg h-16">
+<div class="flex-1">
+<!-- Search can go here -->
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors focus:ring-1 focus:ring-primary/50 rounded-full p-1">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors focus:ring-1 focus:ring-primary/50 rounded-full p-1">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-variant border border-white/20 overflow-hidden ml-sm cursor-pointer hover:border-primary transition-colors">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close up portrait photo of a young professional man looking directly at the camera. He has neat dark hair and a confident, approachable expression. The lighting is bright and modern, illuminating his face evenly against a soft, blurred background. The overall aesthetic is clean, professional, and high-quality, suitable for a sleek user profile avatar in a premium financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1MI3PW5CVHCZXDVBwosQXF9Ljq7zJtxgPver_TQ84C19dcfblsozeltNGiPOA3aoQ7idlLj7f4ylC2YDUAjiFRRPti5lvvTeMIazuy-eSp0Z93GUXGCzqcEDP7yOGV_Pvfnq4C80VxNvYxHIg8TiYf4il-kbW1ZLHLfCMgmcRhBw0_6W5LcHtsx8YK7PwtvQql_cYyUdtDlB_zLpOpoNjj5v7f0id3f00Vbdm7tuE5_1MUgdUYoi3maODj55V4TiNFLygvpVUpss"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 h-screen overflow-y-auto md:ml-64 pt-16 md:pt-24 px-margin-mobile md:px-margin-desktop pb-32 md:pb-xl w-full max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-xl animate-[fadeIn_0.5s_ease-out]">
+<h2 class="font-display text-headline-lg-mobile md:text-display text-on-surface mb-xs">Good evening, Alex</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is your financial status across all groups.</p>
+</div>
+<!-- Bento Grid: Balance Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+<!-- You Owe Card -->
+<div class="glass-panel glass-card-glow-red rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 ease-out">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error/20 rounded-full blur-2xl group-hover:bg-error/30 transition-colors duration-300"></div>
+<div class="flex items-center justify-between mb-lg relative z-10">
+<span class="font-label-md text-label-md text-error flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+                            You Owe
+                        </span>
+<span class="material-symbols-outlined text-error/50">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<span class="font-display text-headline-lg text-on-surface tracking-tight">$432.50</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Across 3 groups</p>
+</div>
+</div>
+<!-- Owed to You Card -->
+<div class="glass-panel glass-card-glow-green rounded-xl p-lg flex flex-col justify-between relative overflow-hidden group hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 ease-out">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/20 rounded-full blur-2xl group-hover:bg-emerald-500/30 transition-colors duration-300"></div>
+<div class="flex items-center justify-between mb-lg relative z-10">
+<span class="font-label-md text-label-md text-emerald-400 flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+                            Owed to You
+                        </span>
+<span class="material-symbols-outlined text-emerald-400/50">payments</span>
+</div>
+<div class="relative z-10">
+<span class="font-display text-headline-lg text-on-surface tracking-tight">$1,250.00</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">From 5 friends</p>
+</div>
+</div>
+<!-- Net Balance Card -->
+<div class="glass-panel glass-card-glow-indigo rounded-xl p-lg flex flex-col justify-between relative overflow-hidden md:col-span-1 group hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 ease-out">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent z-0"></div>
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-colors duration-300"></div>
+<div class="flex items-center justify-between mb-lg relative z-10">
+<span class="font-label-md text-label-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+                            Net Balance
+                        </span>
+<span class="material-symbols-outlined text-primary/50">monitoring</span>
+</div>
+<div class="relative z-10">
+<span class="font-display text-display text-primary tracking-tight">+$817.50</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 text-emerald-400">Looking healthy</p>
+</div>
+</div>
+</div>
+<!-- Recent Activity List -->
+<div class="glass-panel rounded-xl p-lg mb-xl">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Activity</h3>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors duration-300 flex items-center gap-xs">
+                        View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-sm">
+<!-- List Item 1 -->
+<div class="flex items-center justify-between p-md rounded-lg bg-transparent hover:bg-white/10 border border-transparent hover:border-primary/40 transition-all duration-300 ease-out cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Dinner at Nobu</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Paid by Sarah • 2 hours ago</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-error block">You owe $85.00</span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-white/10"></div>
+<!-- List Item 2 -->
+<div class="flex items-center justify-between p-md rounded-lg bg-transparent hover:bg-white/10 border border-transparent hover:border-primary/40 transition-all duration-300 ease-out cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Weekend Cabin Trip</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">You paid • Yesterday</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-emerald-400 block">Lent $450.00</span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-white/10"></div>
+<!-- List Item 3 -->
+<div class="flex items-center justify-between p-md rounded-lg bg-transparent hover:bg-white/10 border border-transparent hover:border-primary/40 transition-all duration-300 ease-out cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Groceries for Party</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Paid by Mike • 3 days ago</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface-variant block">Settled</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom NavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-md py-sm bg-surface-variant/60 backdrop-blur-2xl border border-white/20 shadow-xl flex items-center gap-lg z-50">
+<a class="bg-primary text-on-primary rounded-full px-4 py-2 flex items-center gap-2 font-label-md text-label-md hover:bg-primary/80 hover:shadow-[0_0_30px_rgba(192,193,255,0.6)] transition-all scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                New Split
+            </a>
+<a class="text-on-surface-variant flex items-center gap-2 px-4 py-2 font-label-md text-label-md hover:bg-white/10 hover:text-primary hover:shadow-[0_0_15px_rgba(192,193,255,0.1)] transition-all duration-300 ease-out rounded-full" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Settle Up
+            </a>
+</nav>
+</div>
+</body></html>

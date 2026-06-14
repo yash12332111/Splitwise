@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Expense - SplitGlass</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed": "#0f0069",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#a44100",
+                        "on-secondary": "#003824",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-low": "#1b1b24",
+                        "outline": "#918fa1",
+                        "surface-container-high": "#2a2933",
+                        "on-tertiary": "#571f00",
+                        "on-primary": "#1d00a5",
+                        "surface-bright": "#393842",
+                        "surface-container": "#1f1f28",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "glass-fill": "rgba(15, 23, 42, 0.65)",
+                        "on-background": "#e4e1ee",
+                        "inverse-primary": "#4d44e3",
+                        "on-tertiary-container": "#ffd2be",
+                        "mesh-purple": "#312E81",
+                        "outline-variant": "#464555",
+                        "tertiary": "#ffb695",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-container": "#00a572",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "danger-rose": "#F43F5E",
+                        "surface-variant": "#35343e",
+                        "secondary": "#4edea3",
+                        "mesh-blue": "#1E293B",
+                        "tertiary-fixed": "#ffdbcc",
+                        "mesh-indigo": "#1E1B4B",
+                        "on-secondary-fixed": "#002113",
+                        "surface-dim": "#13121b",
+                        "background": "#13121b",
+                        "surface-tint": "#c3c0ff",
+                        "inverse-surface": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "surface-container-highest": "#35343e",
+                        "on-surface-variant": "#c7c4d8",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "primary": "#c3c0ff",
+                        "inverse-on-surface": "#302f39",
+                        "on-error": "#690005",
+                        "glass-border": "rgba(255, 255, 255, 0.12)",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary-container": "#00311f",
+                        "surface-container-lowest": "#0e0d16",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "surface": "#13121b",
+                        "on-surface": "#e4e1ee"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "section-gap": "32px",
+                        "margin-mobile": "16px",
+                        "stack-gap": "12px",
+                        "container-max": "1200px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "title-lg": ["Inter", "sans-serif"],
+                        "display-sm": ["Inter", "sans-serif"],
+                        "code-sm": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "label-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "title-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "display-sm": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "code-sm": ["13px", { lineHeight: "16px", fontWeight: "500" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "label-lg": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Ambient Mesh Background */
+        .mesh-bg {
+            background-color: #13121b;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(49, 46, 129, 0.4) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(30, 27, 75, 0.6) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(30, 41, 59, 0.3) 0px, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        /* Glass Input Styles */
+        .glass-input {
+            @apply bg-white/5 border-b border-glass-border text-on-surface px-4 py-3 outline-none transition-all duration-300;
+        }
+        .glass-input:focus {
+            @apply border-primary bg-white/10;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Top-down glass border gradient */
+        .glass-edge {
+            background: linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 1px;
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="mesh-bg text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- Main Content Area (Focused Form) -->
+<main class="flex-grow w-full max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-section-gap flex flex-col relative z-10">
+<!-- Header Actions -->
+<div class="flex items-center justify-between mb-8">
+<button class="flex items-center space-x-2 text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+<span class="font-label-lg text-label-lg uppercase tracking-wider">Cancel</span>
+</button>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">New Expense</h1>
+<div class="w-20"></div> <!-- Spacer for centering -->
+</div>
+<!-- Glass Form Card -->
+<div class="relative bg-glass-fill backdrop-blur-[24px] rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.3)] flex flex-col overflow-hidden">
+<div class="glass-edge"></div>
+<div class="p-gutter md:p-section-gap flex flex-col space-y-section-gap relative z-10">
+<!-- Primary Details Section -->
+<div class="flex flex-col space-y-stack-gap">
+<input class="glass-input rounded-t-lg font-title-lg text-title-lg placeholder:text-on-surface-variant/50 border-none bg-transparent hover:bg-white/5 focus:bg-white/10 px-0 focus:px-4 rounded-b-none" placeholder="What was this for?" type="text"/>
+<div class="flex items-center space-x-4">
+<span class="font-display-sm text-display-sm text-on-surface-variant">$</span>
+<input class="glass-input flex-grow text-primary font-display-sm text-display-sm border-none bg-transparent focus:bg-transparent px-0" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="h-[1px] w-full bg-glass-border"></div>
+<!-- Secondary Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Date -->
+<div class="flex flex-col space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+<input class="glass-input w-full pl-10 rounded-lg [color-scheme:dark]" type="date" value="2023-10-27"/>
+</div>
+</div>
+<!-- Paid By -->
+<div class="flex flex-col space-y-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Paid By</label>
+<div class="relative">
+<img alt="Avatar" class="w-6 h-6 rounded-full absolute left-3 top-1/2 -translate-y-1/2 object-cover border border-glass-border" data-alt="A close-up studio portrait of a young man with short brown hair and a slight smile, illuminated by soft, neutral white lighting. The background is a clean, dark gray. The image feels crisp, professional, and slightly moody, fitting a modern digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiEHJOovEQCW6KumYU9Man3zUqJfCO0-o5rpzu8MH4PB6oJdXpfHqrtwlxX2v2NlvqpybCus82b6AhnrVVWh77Imlt1Lk9j0v_XyF_WS7zMmeRMnSW-Et6mjZGelNaXuI_EdBQdXuLYkGbYCUKQ6T87UK6e3qCRtgNDaZzrj30_oVk9aHXXYs-oicHUf7titAkyT9dyVm3EHCTQn5BlrsESrSjI6gc-Jsx5QAOw83pdQivePuAPfGLpMHCdbvcv68FGs9YcSWY4sE"/>
+<select class="glass-input w-full pl-12 rounded-lg appearance-none cursor-pointer bg-transparent">
+<option class="bg-surface-container text-on-surface" value="you">You</option>
+<option class="bg-surface-container text-on-surface" value="sarah">Sarah Jenkins</option>
+<option class="bg-surface-container text-on-surface" value="mike">Mike Ross</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Split Options Segmented Control -->
+<div class="flex flex-col space-y-4 pt-4">
+<label class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Split Method</label>
+<div class="flex p-1 bg-surface-container/50 rounded-lg border border-glass-border backdrop-blur-sm">
+<button class="flex-1 py-2 px-4 rounded-md bg-white/10 text-primary font-label-lg text-label-lg shadow-sm transition-all duration-200">Equally</button>
+<button class="flex-1 py-2 px-4 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 font-label-lg text-label-lg transition-all duration-200">Percentage</button>
+<button class="flex-1 py-2 px-4 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 font-label-lg text-label-lg transition-all duration-200">Custom</button>
+</div>
+</div>
+<!-- Member List -->
+<div class="flex flex-col space-y-2 max-h-64 overflow-y-auto pr-2">
+<!-- Member 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors duration-200 border border-transparent hover:border-glass-border group">
+<div class="flex items-center space-x-3">
+<div class="relative">
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-glass-border" data-alt="A close-up studio portrait of a young man with short brown hair and a slight smile, illuminated by soft, neutral white lighting. The background is a clean, dark gray. The image feels crisp, professional, and slightly moody, fitting a modern digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7GoW6NbVe2nMw4bD21zrP7mLW5lZoYeGrIBxjVNEaJUxxrejN8OH_bKI_TL7E5y_cxA3GNtCYBuyHUpCp9uBuV-e9_X3jN5d4W1llSWH_FEf-w5QXrejtJa0k2LuPwJoXGsrP9upmhZzXX9NMRbu1w_8UXsmmOOXQkwbYtkJo8Le8nau8jBcch-fqhZ6e8XLjfG6WsnmbGyShKqBbJFg1_9mgAaAbrQMTPte8vXs_Qiys7bqlj2YUftAGXGXCdQvWZgeBIfhUeHA"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface">You</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="text-on-surface-variant font-code-sm text-code-sm">$0.00</span>
+<div class="w-5 h-5 rounded-sm border border-primary bg-primary-container/20 flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors duration-200 border border-transparent hover:border-glass-border group">
+<div class="flex items-center space-x-3">
+<div class="relative">
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-glass-border" data-alt="A high-quality studio headshot of a young woman with long blonde hair, looking directly at the camera. The lighting is soft and flattering, creating a bright, modern look against a subtle dark backdrop. The overall aesthetic is professional and sleek." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6z_Fb0niM5gS7nBpLwKYlBqYl6Y9ZoQcJl6Nu2uMT3IdxGve_sT_BE5nosuH4AH3Wc1u2bD2vX3OkdSImxLLllbDpsHo38Syh_MDyHDcaA4tdkEnxpWJGUtb2FxTnoitlXsOJl9PoWIKCz21MkLzxqwOHFoWwRJHjIh3nNngJjMslx_1YxhdIwyfuLONZOEe3koQycgWVYzIlrsuJX3XfYnpev0VZ7T8n_BIdxJDgnn9Em6mZQ_Uja-6HYGNRgP4XwS2JTJ32Ws"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface">Sarah Jenkins</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="text-on-surface-variant font-code-sm text-code-sm">$0.00</span>
+<div class="w-5 h-5 rounded-sm border border-primary bg-primary-container/20 flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors duration-200 border border-transparent hover:border-glass-border group opacity-60">
+<div class="flex items-center space-x-3">
+<div class="relative">
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-glass-border" data-alt="A portrait of an older man with short grey hair and glasses, set against a dark background. The lighting highlights his features softly, maintaining a sophisticated and modern mood consistent with a premium digital application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgqCFzMmP3t3hCYE4JmLpt5KfYAGh_-pUW8TC-BmZ0zPTMxtbElxc1IUYGmG6gAGBlxXOnOYrBIXIxNcSRhRGESzI7-xGLKD7nrpfHeSzcDqI44kLdes0aFxv1s6JezMm5Je0Zj4UVEjd-V8TLfeDJ4vIBPD3_-VL-bk5fpRKMPZM8qYAatpKQ9MnUNKYFiQrAq5VyiHe-Jc9I1fO9yjoQ1BAVLdqZfLNLRPtq3A70wB5eTvFzZsqz7SAXmElcl-Ccr1QnTjHsLbo"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface">Mike Ross</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="text-on-surface-variant font-code-sm text-code-sm line-through">$0.00</span>
+<div class="w-5 h-5 rounded-sm border border-outline-variant flex items-center justify-center cursor-pointer hover:border-primary transition-colors">
+<!-- Unchecked -->
+</div>
+</div>
+</div>
+</div>
+<!-- Receipt Upload -->
+<div class="pt-4">
+<label class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-2 block">Receipt</label>
+<div class="border-2 border-dashed border-outline-variant/50 rounded-xl p-8 flex flex-col items-center justify-center text-center hover:bg-white/5 hover:border-primary/50 transition-all duration-300 cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">upload_file</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-1">Drag and drop your receipt here</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant">or <span class="text-primary underline">browse files</span></p>
+</div>
+</div>
+</div>
+<!-- Footer / Actions -->
+<div class="bg-surface-container-high/80 backdrop-blur-xl border-t border-glass-border p-gutter flex items-center justify-between z-10">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase">Total Amount</span>
+<span class="font-title-lg text-title-lg text-primary">$0.00</span>
+</div>
+<button class="bg-primary-container/80 hover:bg-primary-container text-on-primary-container px-8 py-3 rounded-lg font-label-lg text-label-lg tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(79,70,229,0.3)] hover:shadow-[0_0_30px_rgba(79,70,229,0.5)] flex items-center space-x-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">done</span>
+<span>Save Expense</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>
