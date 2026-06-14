@@ -57,11 +57,6 @@ export function isValidPublicId(id: string): boolean {
   return /^SG-[A-Z2-9]{6}$/.test(id.toUpperCase())
 }
 
-/** Convert username to synthetic email for Supabase auth */
-export function usernameToEmail(username: string): string {
-  const sanitised = username.toLowerCase().replace(/[^a-z0-9_]/g, '')
-  return `${sanitised}@splitglass.app`
-}
 
 /** Calculate splits for an expense */
 export function calculateSplits(

@@ -2,13 +2,14 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from '@/phase1/lib/supabase'
 import type { Profile } from '@/phase1/lib/types'
-import { generatePublicId, usernameToEmail } from '@/phase1/lib/utils'
+import { generatePublicId } from '@/phase1/lib/utils'
 
 // ─── Types ───────────────────────────────────────────────
 
 interface SignupPayload {
   fullName: string
   username: string
+  email: string
   password: string
 }
 
@@ -18,7 +19,9 @@ interface AuthContextValue {
   profile: Profile | null
   isLoading: boolean
   signup: (payload: SignupPayload) => Promise<void>
-  login: (username: string, password: string) => Promise<void>
+  loginWithEmail: (email: string, password: string) => Promise<void>
+  resetPassword: (email: string) => Promise<void>
+  updatePassword: (password: string) => Promise<void>
   logout: () => Promise<void>
 }
 
@@ -35,24 +38,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
 
   // Fetch profile from DB; if missing (orphaned account), attempt to recreate it
-  const fetchOrRepairProfile = useCallback(async (userId: string, meta?: { fullName?: string; username?: string }) => {
+  const fetchOrRepairProfile = useCallback(async (user: User) => {
     const { data, error } = await supabase
       .from('profiles')
       .select('*')
-      .eq('id', userId)
+      .eq('id', user.id)
       .single()
 
     if (error && error.code === 'PGRST116') {
       // Profile missing — attempt repair if we have metadata
-      if (meta?.fullName && meta?.username) {
-        const publicId = generatePublicId()
-        const { data: created } = await supabase
-          .from('profiles')
-          .insert({ id: userId, full_name: meta.fullName, username: meta.username, public_id: publicId })
-          .select()
-          .single()
-        setProfile(created ?? null)
-      }
+      const metaFullName = user.user_metadata?.full_name
+      const metaUsername = user.user_metadata?.username
+      
+      const fallbackName = metaFullName || user.email?.split('@')[0] || 'New User'
+      const fallbackUsername = metaUsername || `user_${user.id.slice(0, 8)}`
+
+      const publicId = generatePublicId()
+      const { data: created } = await supabase
+        .from('profiles')
+        .insert({ id: user.id, full_name: fallbackName, username: fallbackUsername, public_id: publicId })
+        .select()
+        .single()
+      setProfile(created ?? null)
     } else if (!error && data) {
       setProfile(data as Profile)
     }
@@ -67,7 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) {
-        fetchOrRepairProfile(session.user.id).finally(() => setIsLoading(false))
+        fetchOrRepairProfile(session.user).finally(() => setIsLoading(false))
       } else {
         setIsLoading(false)
       }
@@ -78,7 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) {
-        fetchOrRepairProfile(session.user.id)
+        fetchOrRepairProfile(session.user)
       } else {
         setProfile(null)
       }
@@ -90,8 +97,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [fetchOrRepairProfile])
 
-  // ── Signup ──────────────────────────────────────────────
-  const signup = useCallback(async ({ fullName, username, password }: SignupPayload) => {
+  // ── Signup (Email + Password) ───────────────────────────
+  const signup = useCallback(async ({ fullName, username, email, password }: SignupPayload) => {
     // 1. Check username availability
     const { data: existing } = await supabase
       .from('profiles')
@@ -103,10 +110,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error('Username is already taken. Please choose another.')
     }
 
-    const email = usernameToEmail(username)
-
-    // 2. Create auth user
-    const { data: authData, error: authError } = await supabase.auth.signUp({ email, password })
+    // 2. Create auth user with email & password, passing metadata
+    const { data: authData, error: authError } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName.trim(),
+          username: username.toLowerCase().trim()
+        }
+      }
+    })
+    
     if (authError) throw new Error(authError.message)
     if (!authData.user) throw new Error('Signup failed. Please try again.')
 
@@ -125,19 +140,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!profileError) {
         inserted = true
       } else if (profileError.code !== '23505') {
-        // Non-unique-violation error — fail immediately
         throw new Error('Failed to create profile. Please try again.')
       }
-      // code 23505 = unique violation on public_id → retry
     }
     if (!inserted) throw new Error('Could not generate a unique ID. Please try again.')
   }, [])
 
-  // ── Login ───────────────────────────────────────────────
-  const login = useCallback(async (username: string, password: string) => {
-    const email = usernameToEmail(username)
+  // ── Login with Email ─────────────────────────────────────
+  const loginWithEmail = useCallback(async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) throw new Error('Invalid username or password.')
+    if (error) throw new Error('Invalid email or password.')
+  }, [])
+
+  // ── Password Reset ───────────────────────────────────────
+  const resetPassword = useCallback(async (email: string) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    })
+    if (error) throw new Error(error.message)
+  }, [])
+
+  const updatePassword = useCallback(async (password: string) => {
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) throw new Error(error.message)
   }, [])
 
   // ── Logout ──────────────────────────────────────────────
@@ -147,13 +172,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ session, user, profile, isLoading, signup, login, logout }}>
+    <AuthContext.Provider value={{
+      session, user, profile, isLoading,
+      signup, loginWithEmail, resetPassword, updatePassword, logout
+    }}>
       {children}
     </AuthContext.Provider>
   )
 }
-
-// ─── Hook ────────────────────────────────────────────────
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext)

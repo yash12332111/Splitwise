@@ -5,6 +5,8 @@ import { ToastProvider } from '@/phase1/components/layout/Toast'
 import { ProtectedRoute, PublicRoute } from '@/phase1/components/auth/ProtectedRoute'
 import { LoginPage } from '@/phase1/pages/LoginPage'
 import { SignupPage } from '@/phase1/pages/SignupPage'
+import { ForgotPasswordPage } from '@/phase1/pages/ForgotPasswordPage'
+import { ResetPasswordPage } from '@/phase1/pages/ResetPasswordPage'
 import { DashboardPage } from '@/phase2/pages/DashboardPage'
 import { GroupsPage } from '@/phase3/pages/GroupsPage'
 import { GroupDetailPage } from '@/phase3/pages/GroupDetailPage'
@@ -22,6 +24,8 @@ export default function App() {
               <Route element={<PublicRoute />}>
                 <Route path="/login"  element={<LoginPage />} />
                 <Route path="/signup" element={<SignupPage />} />
+                <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/reset-password" element={<ResetPasswordPage />} />
               </Route>
 
               {/* Phase 8: Invite-by-link — accessible to both auth & unauth users */}

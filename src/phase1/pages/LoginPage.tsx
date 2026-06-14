@@ -1,36 +1,36 @@
 import { useState, useId } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, LogIn, Lock, User, Wallet } from 'lucide-react'
+import { Eye, EyeOff, LogIn, Lock, Mail, Wallet } from 'lucide-react'
 import { useAuth } from '@/phase1/context/AuthContext'
 import { useToast } from '@/phase1/components/layout/Toast'
 import { GlassCard } from '@/phase1/components/layout/GlassCard'
 import { cn } from '@/phase1/lib/utils'
 
 export function LoginPage() {
-  const { login } = useAuth()
+  const { loginWithEmail } = useAuth()
   const { toast } = useToast()
   const navigate = useNavigate()
 
-  const [username, setUsername]   = useState('')
+  const [email, setEmail]         = useState('')
   const [password, setPassword]   = useState('')
   const [showPass, setShowPass]   = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError]         = useState('')
 
-  const usernameId = useId()
+  const emailId = useId()
   const passwordId = useId()
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
-    if (!username.trim() || !password) {
-      setError('Please enter your username and password.')
+    if (!email.trim() || !password) {
+      setError('Please enter your email and password.')
       return
     }
 
     setIsLoading(true)
     try {
-      await login(username.trim(), password)
+      await loginWithEmail(email.trim(), password)
       navigate('/dashboard')
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Login failed.'
@@ -54,6 +54,7 @@ export function LoginPage() {
         </div>
 
         <GlassCard className="p-8">
+          
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {/* Global error */}
             {error && (
@@ -62,27 +63,30 @@ export function LoginPage() {
               </div>
             )}
 
-            {/* Username */}
             <div>
-              <label htmlFor={usernameId} className="label">Username</label>
+              <label htmlFor={emailId} className="label">Email Address</label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <input
-                  id={usernameId}
-                  type="text"
-                  value={username}
-                  onChange={e => { setUsername(e.target.value); setError('') }}
-                  placeholder="johndoe"
-                  autoComplete="username"
+                  id={emailId}
+                  type="email"
+                  value={email}
+                  onChange={e => { setEmail(e.target.value); setError('') }}
+                  placeholder="you@example.com"
+                  autoComplete="email"
                   className="input-glass pl-10"
                 />
               </div>
             </div>
 
-            {/* Password */}
             <div>
-              <label htmlFor={passwordId} className="label">Password</label>
-              <div className="relative">
+              <div className="flex items-center justify-between">
+                <label htmlFor={passwordId} className="label mb-0">Password</label>
+                <Link to="/forgot-password" className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
+                  Forgot password?
+                </Link>
+              </div>
+              <div className="relative mt-2">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <input
                   id={passwordId}
@@ -106,14 +110,10 @@ export function LoginPage() {
 
             <button
               type="submit"
-              id="login-submit-btn"
               disabled={isLoading}
               className="btn-primary w-full mt-2"
             >
-              {isLoading
-                ? <span className="animate-pulse">Signing in…</span>
-                : <><LogIn className="w-4 h-4" /> Sign In</>
-              }
+              {isLoading ? <span className="animate-pulse">Signing in…</span> : <><LogIn className="w-4 h-4" /> Sign In</>}
             </button>
           </form>
 

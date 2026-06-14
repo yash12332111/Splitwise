@@ -1,6 +1,6 @@
 import { useState, useId } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, UserPlus, Mail, Lock, User, Wallet } from 'lucide-react'
+import { Eye, EyeOff, UserPlus, Mail, Lock, User, Wallet, AtSign } from 'lucide-react'
 import { useAuth } from '@/phase1/context/AuthContext'
 import { useToast } from '@/phase1/components/layout/Toast'
 import { GlassCard } from '@/phase1/components/layout/GlassCard'
@@ -13,6 +13,7 @@ export function SignupPage() {
 
   const [fullName, setFullName]     = useState('')
   const [username, setUsername]     = useState('')
+  const [email, setEmail]           = useState('')
   const [password, setPassword]     = useState('')
   const [showPass, setShowPass]     = useState(false)
   const [isLoading, setIsLoading]   = useState(false)
@@ -20,6 +21,7 @@ export function SignupPage() {
 
   const fullNameId = useId()
   const usernameId = useId()
+  const emailId    = useId()
   const passwordId = useId()
 
   function validate(): boolean {
@@ -28,6 +30,9 @@ export function SignupPage() {
     if (!username.trim())                   e.username = 'Username is required.'
     else if (!/^[a-zA-Z0-9_]{3,20}$/.test(username))
                                             e.username = 'Username must be 3–20 alphanumeric characters.'
+    if (!email.trim())                      e.email = 'Email is required.'
+    else if (!/^\S+@\S+\.\S+$/.test(email)) e.email = 'Please enter a valid email address.'
+    
     if (!password)                          e.password = 'Password is required.'
     else if (password.length < 8)           e.password = 'Password must be at least 8 characters.'
     setErrors(e)
@@ -40,7 +45,7 @@ export function SignupPage() {
 
     setIsLoading(true)
     try {
-      await signup({ fullName, username, password })
+      await signup({ fullName, username, email, password })
       toast({ type: 'success', title: 'Account created!', message: 'Welcome to SplitGlass.' })
       navigate('/dashboard')
     } catch (err) {
@@ -90,7 +95,7 @@ export function SignupPage() {
             <div>
               <label htmlFor={usernameId} className="label">Username</label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <AtSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <input
                   id={usernameId}
                   type="text"
@@ -102,6 +107,24 @@ export function SignupPage() {
                 />
               </div>
               {errors.username && <p className="input-error">{errors.username}</p>}
+            </div>
+
+            {/* Email */}
+            <div>
+              <label htmlFor={emailId} className="label">Email Address</label>
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <input
+                  id={emailId}
+                  type="email"
+                  value={email}
+                  onChange={e => { setEmail(e.target.value); setErrors(p => ({ ...p, email: '' })) }}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  className={cn('input-glass pl-10', errors.email && 'border-red-500 focus:border-red-500 focus:ring-red-500/20')}
+                />
+              </div>
+              {errors.email && <p className="input-error">{errors.email}</p>}
             </div>
 
             {/* Password */}
