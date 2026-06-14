@@ -50,16 +50,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const metaFullName = user.user_metadata?.full_name
       const metaUsername = user.user_metadata?.username
       
-      const fallbackName = metaFullName || user.email?.split('@')[0] || 'New User'
-      const fallbackUsername = metaUsername || `user_${user.id.slice(0, 8)}`
+      const fallbackFullName = metaFullName || user.email?.split('@')[0] || user.phone || 'New User'
+      let fallbackUsername = metaUsername || `user_${user.id.slice(0, 8)}`
 
-      const publicId = generatePublicId()
-      const { data: created } = await supabase
-        .from('profiles')
-        .insert({ id: user.id, full_name: fallbackName, username: fallbackUsername, public_id: publicId })
-        .select()
-        .single()
-      setProfile(created ?? null)
+      let inserted = false
+      let attempts = 0
+      while (!inserted && attempts < 5) {
+        attempts++
+        const publicId = generatePublicId()
+        const { data: created, error: insertErr } = await supabase
+          .from('profiles')
+          .insert({ id: user.id, full_name: fallbackFullName, username: fallbackUsername, public_id: publicId })
+          .select()
+          .single()
+        
+        if (!insertErr) {
+          setProfile(created ?? null)
+          inserted = true
+        } else if (insertErr.code === '23505') {
+          if (insertErr.message.includes('username')) {
+            fallbackUsername = `${fallbackUsername}${Math.floor(Math.random() * 1000)}`
+          }
+        } else {
+          break // Other error, give up
+        }
+      }
     } else if (!error && data) {
       setProfile(data as Profile)
     }
@@ -139,8 +154,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })
       if (!profileError) {
         inserted = true
-      } else if (profileError.code !== '23505') {
-        throw new Error('Failed to create profile. Please try again.')
+      } else if (profileError.code === '23505') {
+        if (profileError.message.includes('username')) {
+          throw new Error('That username is already taken. (Note: Your email was registered, you can now log in and we will assign a fallback username).')
+        }
+        // Otherwise, it was public_id collision, loop will retry
+      } else {
+        throw new Error('Failed to create profile: ' + profileError.message)
       }
     }
     if (!inserted) throw new Error('Could not generate a unique ID. Please try again.')
